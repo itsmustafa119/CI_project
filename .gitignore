@@ -1,1 +1,4 @@
 /fashion_MNIST/
+
+.venv/
+__pycache__.ven
