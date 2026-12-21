@@ -4,7 +4,11 @@ from sklearn.model_selection import train_test_split
 from preprocessing import prepareImages
 from torch.utils.data import DataLoader
 from model import Autoencoder
+import torch
+import torch.nn as nn
+import torch.optim as optim
 
+device = torch.devidce("cuda")
 
 trainDf = pd.read_csv("fashion_MNIST/fashion-mnist_train.csv")
 testDf = pd.read_csv("fashion_MNIST/fashion-mnist_test.csv")
@@ -76,5 +80,18 @@ testLoader = DataLoader(
 )
 
 
-model1 = Autoencoder(latentDim=32)
-model2 = Autoencoder(latentDim=8)
+model1 = Autoencoder(latentDim=32).to(device)
+model2 = Autoencoder(latentDim=8).to(device)
+
+criterion = nn.MSELoss()
+
+learningRate = 0.001
+
+optimizer1 = optim.Adam(
+                model1.parameters,
+                lr=learningRate
+)
+optimizer2 = optim.Adam(
+                model2.parameters,
+                lr=learningRate
+)
