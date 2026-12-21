@@ -3,6 +3,8 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from preprocessing import prepareImages
 from torch.utils.data import DataLoader
+from model import Autoencoder
+
 
 trainDf = pd.read_csv("fashion_MNIST/fashion-mnist_train.csv")
 testDf = pd.read_csv("fashion_MNIST/fashion-mnist_test.csv")
@@ -72,3 +74,7 @@ testLoader = DataLoader(
                 batch_size=batchSize,
                 shuffle=False
 )
+
+
+model1 = Autoencoder(latentDim=32)
+model2 = Autoencoder(latentDim=8)
