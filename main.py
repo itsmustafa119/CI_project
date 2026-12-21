@@ -1,6 +1,9 @@
 
 import pandas as pd
 from sklearn.model_selection import train_test_split
+from preprocessing import prepareImages
+from torch.utils.data import DataLoader
+
 trainDf = pd.read_csv("fashion_MNIST/fashion-mnist_train.csv")
 testDf = pd.read_csv("fashion_MNIST/fashion-mnist_test.csv")
 
@@ -40,3 +43,32 @@ testLabels = testDf["label"]
 trainImages = trainImages / 255.0
 validationImages = validationImages / 255.0
 thresholdImages = thresholdImages / 255.0
+testImages = testImages / 255.0
+
+trainImages = prepareImages(trainImages)
+validationImages = prepareImages(validationImages)
+thresholdImages = prepareImages(thresholdImages)
+testImages = prepareImages(testImages)
+
+batchSize = 64
+
+trainLoader = DataLoader(
+                trainImages,
+                batch_size=batchSize,
+                shuffle=True
+)
+validationLoader = DataLoader(
+                validationImages,
+                batch_size=batchSize,
+                shuffle=False
+)
+thresholdLoader = DataLoader(
+                thresholdImages,
+                batch_size=batchSize,
+                shuffle=False
+)
+testLoader = DataLoader(
+                testImages,
+                batch_size=batchSize,
+                shuffle=False
+)
