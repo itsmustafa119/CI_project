@@ -7,7 +7,7 @@ from model import Autoencoder
 import torch
 import torch.nn as nn
 import torch.optim as optim
-from training import trainOneEpoch
+from training import trainOneEpoch, validateOneEpoch
 
 device = torch.devidce("cuda")
 
