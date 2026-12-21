@@ -7,6 +7,7 @@ from model import Autoencoder
 import torch
 import torch.nn as nn
 import torch.optim as optim
+from training import trainOneEpoch
 
 device = torch.devidce("cuda")
 
@@ -95,3 +96,4 @@ optimizer2 = optim.Adam(
                 model2.parameters,
                 lr=learningRate
 )
+
