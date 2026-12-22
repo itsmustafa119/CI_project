@@ -7,9 +7,10 @@ from model import Autoencoder
 import torch
 import torch.nn as nn
 import torch.optim as optim
-from training import trainOneEpoch, validateOneEpoch
+from training import trainOneEpoch, validateOneEpoch, trainModel
 
-device = torch.devidce("cuda")
+SEED = 42
+device = torch.device("cuda")
 
 trainDf = pd.read_csv("fashion_MNIST/fashion-mnist_train.csv")
 testDf = pd.read_csv("fashion_MNIST/fashion-mnist_test.csv")
@@ -79,7 +80,7 @@ testLoader = DataLoader(
                 batch_size=batchSize,
                 shuffle=False
 )
-
+torch.manual_seed(SEED)
 
 model1 = Autoencoder(latentDim=32).to(device)
 model2 = Autoencoder(latentDim=8).to(device)
@@ -89,11 +90,45 @@ criterion = nn.MSELoss()
 learningRate = 0.001
 
 optimizer1 = optim.Adam(
-                model1.parameters,
+                model1.parameters(),
                 lr=learningRate
 )
 optimizer2 = optim.Adam(
-                model2.parameters,
+                model2.parameters(),
                 lr=learningRate
+)
+
+EPOCHS = 50
+
+# Training the main model
+print("\nTraining Model 1 (Bottleneck = 32)")
+
+torch.manual_seed(SEED)
+
+trainLosses1, validationLosses1 = trainModel(
+    model1,
+    trainLoader,
+    validationLoader,
+    criterion,
+    optimizer1,
+    device,
+    EPOCHS,
+    "model32.pth"
+)
+
+# Training the second model
+print("\nTraining Model 2 (Bottleneck = 8)")
+
+torch.manual_seed(SEED)
+
+trainLosses2, validationLosses2 = trainModel(
+    model2,
+    trainLoader,
+    validationLoader,
+    criterion,
+    optimizer2,
+    device,
+    EPOCHS,
+    "model8.pth"
 )
 
