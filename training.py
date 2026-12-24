@@ -1,13 +1,13 @@
-import torch
+﻿import torch
 
 def trainOneEpoch(model, trainLoader, criterion, optimizer, device):
 
     model.train()
     totalLoss = 0.0
 
-    for images in trainLoader:
+    for batch in trainLoader:
 
-        images = images.to(device)
+        images = batch[0].to(device)
 
         optimizer.zero_grad()
 
@@ -23,6 +23,7 @@ def trainOneEpoch(model, trainLoader, criterion, optimizer, device):
 
     return totalLoss / len(trainLoader.dataset)
 
+
 def validateOneEpoch(model, validationLoader, criterion, device):
 
     model.eval()
@@ -30,9 +31,9 @@ def validateOneEpoch(model, validationLoader, criterion, device):
 
     with torch.no_grad():
 
-        for images in validationLoader:
+        for batch in validationLoader:
 
-            images = images.to(device)
+            images = batch[0].to(device)
 
             outputs = model(images)
 
@@ -41,6 +42,7 @@ def validateOneEpoch(model, validationLoader, criterion, device):
             totalLoss += loss.item() * images.size(0)
 
     return totalLoss / len(validationLoader.dataset)
+
 
 def trainModel(model, trainLoader, validationLoader,
                criterion, optimizer, device, epochs, savePath):
