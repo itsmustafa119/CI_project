@@ -1,0 +1,710 @@
+ .\.venv\Scripts\python.exe main.py
+Dataset source: verified local cache; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+32 best epoch 50 validation MSE 0.0033639388
+8 best epoch 49 validation MSE 0.00625277
+PASS: split, checkpoints, threshold, cached test images, MSEs and all 10,000 decisions verified; no repeat test inference.
+Input shape: (1, 1, 28, 28)
+encoder Conv2d(1, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1)) -> (1, 16, 14, 14)
+encoder ReLU() -> (1, 16, 14, 14)
+encoder Conv2d(16, 32, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1)) -> (1, 32, 7, 7)
+encoder ReLU() -> (1, 32, 7, 7)
+bottleneck Flatten(start_dim=1, end_dim=-1) -> (1, 1568)
+bottleneck Linear(in_features=1568, out_features=32, bias=True) -> (1, 32)
+decoder Linear(in_features=32, out_features=1568, bias=True) -> (1, 1568)
+decoder ReLU() -> (1, 1568)
+decoder Unflatten(dim=1, unflattened_size=(32, 7, 7)) -> (1, 32, 7, 7)
+decoder ConvTranspose2d(32, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1)) -> (1, 16, 14, 14)
+decoder ReLU() -> (1, 16, 14, 14)
+decoder ConvTranspose2d(16, 1, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1)) -> (1, 1, 28, 28)
+decoder Sigmoid() -> (1, 1, 28, 28)
+Total parameters: 111521
+Model 1 (Bottleneck = 32)
+Trouser MSE: 0.001199
+Bag MSE: 0.055324
+Error difference: 0.054124
+
+Model 2 (Bottleneck = 8)
+Trouser MSE: 0.002851
+Bag MSE: 0.088393
+Error difference: 0.085542
+
+Model 2 has a greater error difference.
+
+Comparison figure saved successfully.
+{
+  "best_epoch": 50,
+  "best_validation_mse": 0.0033639388158917425,
+  "last_epochs": [
+    {
+      "epoch": 41,
+      "train": 0.003182305715800751,
+      "validation": 0.003616939207745923
+    },
+    {
+      "epoch": 42,
+      "train": 0.003152830669479001,
+      "validation": 0.003574768259293503
+    },
+    {
+      "epoch": 43,
+      "train": 0.0031074976322374172,
+      "validation": 0.003534821970388293
+    },
+    {
+      "epoch": 44,
+      "train": 0.003081174951401495,
+      "validation": 0.0035271573677245114
+    },
+    {
+      "epoch": 45,
+      "train": 0.003043950872407073,
+      "validation": 0.0034936965308669543
+    },
+    {
+      "epoch": 46,
+      "train": 0.003015457107020276,
+      "validation": 0.0034460403987516958
+    },
+    {
+      "epoch": 47,
+      "train": 0.0029973552145418666,
+      "validation": 0.0034094565423826374
+    },
+    {
+      "epoch": 48,
+      "train": 0.0029641698881806362,
+      "validation": 0.003405531475113498
+    },
+    {
+      "epoch": 49,
+      "train": 0.0029594503582588264,
+      "validation": 0.0033849275370852814
+    },
+    {
+      "epoch": 50,
+      "train": 0.002920281027576753,
+      "validation": 0.0033639388158917425
+    }
+  ],
+  "train_change_41_50_pct": -8.233800006171489,
+  "validation_change_41_50_pct": -6.994875427056191,
+  "final_vs_best_validation_pct": 0.0
+}
+Threshold: 0.00868385485373437
+Max trouser: 0.08210808783769608 / min bag: 0.008157697506248951
+Perfect separation possible: False
+Factor | cutoff | false flags (trousers) | false accepts (bags)
+0.8 | 0.0069470839 | 84 | 0
+1.0 | 0.0086838549 | 70 | 2
+1.2 | 0.0104206258 | 62 | 3
+[[ 930   70]
+ [ 301 8699]]
+Highest false acceptance: Dress 21.9% vs Bag 0.2%
+Threshold 0.0086838549
+False positives 70, false negatives 301
+False positive: Trouser #4392, MSE 0.082108088
+False negative: Dress #698, MSE 0.003123334
+{
+  "TN": 930,
+  "FP": 70,
+  "FN": 301,
+  "TP": 8699,
+  "accuracy": 0.9629,
+  "precision": 0.9920173337894856,
+  "recall": 0.9665555555555555,
+  "specificity": 0.93,
+  "f1": 0.9791209409646012,
+  "balanced_accuracy": 0.9482777777777778,
+  "roc_auc": 0.9884767777777779,
+  "average_precision": 0.9984078692789611,
+  "threshold": 0.00868385485373437
+}
+PASS: Q1 shapes and comparison MSEs; Q2 history; Q3 examples and sensitivity; Q4 matrix, class counts, error cases and all seven PNGs.
+All required question outputs generated from the cached test run.
+PS CI_project> .\.venv\Scripts\python.exe main.py --train
+Dataset source: verified local cache; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Seed 42; 4,200 training / 900 validation / 900 calibration; all trousers; no overlap.
+Training latent size 32: 50 epochs, Adam, lr=0.001, batch=64, device=cpu
+Epoch 1/50 | Train Loss: 0.091525 | Validation Loss: 0.037746
+Epoch 2/50 | Train Loss: 0.032866 | Validation Loss: 0.029602
+Epoch 3/50 | Train Loss: 0.024007 | Validation Loss: 0.019902
+Epoch 4/50 | Train Loss: 0.015257 | Validation Loss: 0.013125
+Epoch 5/50 | Train Loss: 0.011389 | Validation Loss: 0.010660
+Epoch 6/50 | Train Loss: 0.009429 | Validation Loss: 0.009132
+Epoch 7/50 | Train Loss: 0.008315 | Validation Loss: 0.008288
+Epoch 8/50 | Train Loss: 0.007628 | Validation Loss: 0.007796
+Epoch 9/50 | Train Loss: 0.007025 | Validation Loss: 0.007130
+Epoch 10/50 | Train Loss: 0.006613 | Validation Loss: 0.006809
+Epoch 11/50 | Train Loss: 0.006282 | Validation Loss: 0.006513
+Epoch 12/50 | Train Loss: 0.005974 | Validation Loss: 0.006198
+Epoch 13/50 | Train Loss: 0.005737 | Validation Loss: 0.005990
+Epoch 14/50 | Train Loss: 0.005514 | Validation Loss: 0.005760
+Epoch 15/50 | Train Loss: 0.005314 | Validation Loss: 0.005584
+Epoch 16/50 | Train Loss: 0.005133 | Validation Loss: 0.005398
+Epoch 17/50 | Train Loss: 0.004956 | Validation Loss: 0.005337
+Epoch 18/50 | Train Loss: 0.004807 | Validation Loss: 0.005141
+Epoch 19/50 | Train Loss: 0.004696 | Validation Loss: 0.004986
+Epoch 20/50 | Train Loss: 0.004559 | Validation Loss: 0.004890
+Epoch 21/50 | Train Loss: 0.004477 | Validation Loss: 0.004776
+Epoch 22/50 | Train Loss: 0.004350 | Validation Loss: 0.004663
+Epoch 23/50 | Train Loss: 0.004255 | Validation Loss: 0.004592
+Epoch 24/50 | Train Loss: 0.004146 | Validation Loss: 0.004479
+Epoch 25/50 | Train Loss: 0.004060 | Validation Loss: 0.004370
+Epoch 26/50 | Train Loss: 0.003977 | Validation Loss: 0.004276
+Epoch 27/50 | Train Loss: 0.003898 | Validation Loss: 0.004267
+Epoch 28/50 | Train Loss: 0.003812 | Validation Loss: 0.004160
+Epoch 29/50 | Train Loss: 0.003746 | Validation Loss: 0.004130
+Epoch 30/50 | Train Loss: 0.003688 | Validation Loss: 0.004042
+Epoch 31/50 | Train Loss: 0.003624 | Validation Loss: 0.004061
+Epoch 32/50 | Train Loss: 0.003601 | Validation Loss: 0.003978
+Epoch 33/50 | Train Loss: 0.003512 | Validation Loss: 0.003925
+Epoch 34/50 | Train Loss: 0.003473 | Validation Loss: 0.003881
+Epoch 35/50 | Train Loss: 0.003438 | Validation Loss: 0.003867
+Epoch 36/50 | Train Loss: 0.003398 | Validation Loss: 0.003773
+Epoch 37/50 | Train Loss: 0.003323 | Validation Loss: 0.003704
+Epoch 38/50 | Train Loss: 0.003279 | Validation Loss: 0.003716
+Epoch 39/50 | Train Loss: 0.003285 | Validation Loss: 0.003646
+Epoch 40/50 | Train Loss: 0.003210 | Validation Loss: 0.003617
+Epoch 41/50 | Train Loss: 0.003182 | Validation Loss: 0.003617
+Epoch 42/50 | Train Loss: 0.003153 | Validation Loss: 0.003575
+Epoch 43/50 | Train Loss: 0.003107 | Validation Loss: 0.003535
+Epoch 44/50 | Train Loss: 0.003081 | Validation Loss: 0.003527
+Epoch 45/50 | Train Loss: 0.003044 | Validation Loss: 0.003494
+Epoch 46/50 | Train Loss: 0.003015 | Validation Loss: 0.003446
+Epoch 47/50 | Train Loss: 0.002997 | Validation Loss: 0.003409
+Epoch 48/50 | Train Loss: 0.002964 | Validation Loss: 0.003406
+Epoch 49/50 | Train Loss: 0.002959 | Validation Loss: 0.003385
+Epoch 50/50 | Train Loss: 0.002920 | Validation Loss: 0.003364
+Best Epoch: 50
+Best Validation Loss: 0.003364
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Seed 42; 4,200 training / 900 validation / 900 calibration; all trousers; no overlap.
+Training latent size 8: 50 epochs, Adam, lr=0.001, batch=64, device=cpu
+Epoch 1/50 | Train Loss: 0.096707 | Validation Loss: 0.040873
+Epoch 2/50 | Train Loss: 0.034350 | Validation Loss: 0.029937
+Epoch 3/50 | Train Loss: 0.024497 | Validation Loss: 0.020948
+Epoch 4/50 | Train Loss: 0.017994 | Validation Loss: 0.016156
+Epoch 5/50 | Train Loss: 0.014600 | Validation Loss: 0.013856
+Epoch 6/50 | Train Loss: 0.012936 | Validation Loss: 0.012710
+Epoch 7/50 | Train Loss: 0.011905 | Validation Loss: 0.011822
+Epoch 8/50 | Train Loss: 0.011048 | Validation Loss: 0.010973
+Epoch 9/50 | Train Loss: 0.010127 | Validation Loss: 0.010076
+Epoch 10/50 | Train Loss: 0.009368 | Validation Loss: 0.009406
+Epoch 11/50 | Train Loss: 0.008902 | Validation Loss: 0.009079
+Epoch 12/50 | Train Loss: 0.008518 | Validation Loss: 0.008733
+Epoch 13/50 | Train Loss: 0.008278 | Validation Loss: 0.008499
+Epoch 14/50 | Train Loss: 0.008004 | Validation Loss: 0.008313
+Epoch 15/50 | Train Loss: 0.007783 | Validation Loss: 0.008175
+Epoch 16/50 | Train Loss: 0.007626 | Validation Loss: 0.007964
+Epoch 17/50 | Train Loss: 0.007478 | Validation Loss: 0.007825
+Epoch 18/50 | Train Loss: 0.007363 | Validation Loss: 0.007757
+Epoch 19/50 | Train Loss: 0.007228 | Validation Loss: 0.007598
+Epoch 20/50 | Train Loss: 0.007128 | Validation Loss: 0.007497
+Epoch 21/50 | Train Loss: 0.007030 | Validation Loss: 0.007405
+Epoch 22/50 | Train Loss: 0.006939 | Validation Loss: 0.007482
+Epoch 23/50 | Train Loss: 0.006905 | Validation Loss: 0.007342
+Epoch 24/50 | Train Loss: 0.006780 | Validation Loss: 0.007242
+Epoch 25/50 | Train Loss: 0.006726 | Validation Loss: 0.007148
+Epoch 26/50 | Train Loss: 0.006663 | Validation Loss: 0.007115
+Epoch 27/50 | Train Loss: 0.006610 | Validation Loss: 0.007085
+Epoch 28/50 | Train Loss: 0.006553 | Validation Loss: 0.006981
+Epoch 29/50 | Train Loss: 0.006474 | Validation Loss: 0.006952
+Epoch 30/50 | Train Loss: 0.006430 | Validation Loss: 0.006929
+Epoch 31/50 | Train Loss: 0.006411 | Validation Loss: 0.006827
+Epoch 32/50 | Train Loss: 0.006361 | Validation Loss: 0.006817
+Epoch 33/50 | Train Loss: 0.006291 | Validation Loss: 0.006814
+Epoch 34/50 | Train Loss: 0.006261 | Validation Loss: 0.006717
+Epoch 35/50 | Train Loss: 0.006210 | Validation Loss: 0.006728
+Epoch 36/50 | Train Loss: 0.006198 | Validation Loss: 0.006661
+Epoch 37/50 | Train Loss: 0.006132 | Validation Loss: 0.006661
+Epoch 38/50 | Train Loss: 0.006100 | Validation Loss: 0.006612
+Epoch 39/50 | Train Loss: 0.006050 | Validation Loss: 0.006540
+Epoch 40/50 | Train Loss: 0.006025 | Validation Loss: 0.006489
+Epoch 41/50 | Train Loss: 0.005987 | Validation Loss: 0.006479
+Epoch 42/50 | Train Loss: 0.005962 | Validation Loss: 0.006432
+Epoch 43/50 | Train Loss: 0.005963 | Validation Loss: 0.006519
+Epoch 44/50 | Train Loss: 0.005895 | Validation Loss: 0.006410
+Epoch 45/50 | Train Loss: 0.005871 | Validation Loss: 0.006382
+Epoch 46/50 | Train Loss: 0.005832 | Validation Loss: 0.006362
+Epoch 47/50 | Train Loss: 0.005804 | Validation Loss: 0.006364
+Epoch 48/50 | Train Loss: 0.005792 | Validation Loss: 0.006321
+Epoch 49/50 | Train Loss: 0.005748 | Validation Loss: 0.006253
+Epoch 50/50 | Train Loss: 0.005727 | Validation Loss: 0.006279
+Best Epoch: 49
+Best Validation Loss: 0.006253
+Checkpoint 32: verified best epoch 50
+Checkpoint 8: verified best epoch 49
+Frozen threshold: 0.00868385485373437 calibration flags: 45
+Test: exactly one inference per image; images: 10000 flagged: 8769
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+32 best epoch 50 validation MSE 0.0033639388
+8 best epoch 49 validation MSE 0.00625277
+PASS: split, checkpoints, threshold, cached test images, MSEs and all 10,000 decisions verified; no repeat test inference.
+Input shape: (1, 1, 28, 28)
+encoder Conv2d(1, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1)) -> (1, 16, 14, 14)
+encoder ReLU() -> (1, 16, 14, 14)
+encoder Conv2d(16, 32, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1)) -> (1, 32, 7, 7)
+encoder ReLU() -> (1, 32, 7, 7)
+bottleneck Flatten(start_dim=1, end_dim=-1) -> (1, 1568)
+bottleneck Linear(in_features=1568, out_features=32, bias=True) -> (1, 32)
+decoder Linear(in_features=32, out_features=1568, bias=True) -> (1, 1568)
+decoder ReLU() -> (1, 1568)
+decoder Unflatten(dim=1, unflattened_size=(32, 7, 7)) -> (1, 32, 7, 7)
+decoder ConvTranspose2d(32, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1)) -> (1, 16, 14, 14)
+decoder ReLU() -> (1, 16, 14, 14)
+decoder ConvTranspose2d(16, 1, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1)) -> (1, 1, 28, 28)
+decoder Sigmoid() -> (1, 1, 28, 28)
+Total parameters: 111521
+Model 1 (Bottleneck = 32)
+Trouser MSE: 0.001199
+Bag MSE: 0.055324
+Error difference: 0.054124
+
+Model 2 (Bottleneck = 8)
+Trouser MSE: 0.002851
+Bag MSE: 0.088393
+Error difference: 0.085542
+
+Model 2 has a greater error difference.
+
+Comparison figure saved successfully.
+{
+  "best_epoch": 50,
+  "best_validation_mse": 0.0033639388158917425,
+  "last_epochs": [
+    {
+      "epoch": 41,
+      "train": 0.003182305715800751,
+      "validation": 0.003616939207745923
+    },
+    {
+      "epoch": 42,
+      "train": 0.003152830669479001,
+      "validation": 0.003574768259293503
+    },
+    {
+      "epoch": 43,
+      "train": 0.0031074976322374172,
+      "validation": 0.003534821970388293
+    },
+    {
+      "epoch": 44,
+      "train": 0.003081174951401495,
+      "validation": 0.0035271573677245114
+    },
+    {
+      "epoch": 45,
+      "train": 0.003043950872407073,
+      "validation": 0.0034936965308669543
+    },
+    {
+      "epoch": 46,
+      "train": 0.003015457107020276,
+      "validation": 0.0034460403987516958
+    },
+    {
+      "epoch": 47,
+      "train": 0.0029973552145418666,
+      "validation": 0.0034094565423826374
+    },
+    {
+      "epoch": 48,
+      "train": 0.0029641698881806362,
+      "validation": 0.003405531475113498
+    },
+    {
+      "epoch": 49,
+      "train": 0.0029594503582588264,
+      "validation": 0.0033849275370852814
+    },
+    {
+      "epoch": 50,
+      "train": 0.002920281027576753,
+      "validation": 0.0033639388158917425
+    }
+  ],
+  "train_change_41_50_pct": -8.233800006171489,
+  "validation_change_41_50_pct": -6.994875427056191,
+  "final_vs_best_validation_pct": 0.0
+}
+Threshold: 0.00868385485373437
+Max trouser: 0.08210808783769608 / min bag: 0.008157697506248951
+Perfect separation possible: False
+Factor | cutoff | false flags (trousers) | false accepts (bags)
+0.8 | 0.0069470839 | 84 | 0
+1.0 | 0.0086838549 | 70 | 2
+1.2 | 0.0104206258 | 62 | 3
+[[ 930   70]
+ [ 301 8699]]
+Highest false acceptance: Dress 21.9% vs Bag 0.2%
+Threshold 0.0086838549
+False positives 70, false negatives 301
+False positive: Trouser #4392, MSE 0.082108088
+False negative: Dress #698, MSE 0.003123334
+{
+  "TN": 930,
+  "FP": 70,
+  "FN": 301,
+  "TP": 8699,
+  "accuracy": 0.9629,
+  "precision": 0.9920173337894856,
+  "recall": 0.9665555555555555,
+  "specificity": 0.93,
+  "f1": 0.9791209409646012,
+  "balanced_accuracy": 0.9482777777777778,
+  "roc_auc": 0.9884767777777779,
+  "average_precision": 0.9984078692789611,
+  "threshold": 0.00868385485373437
+}
+PASS: Q1 shapes and comparison MSEs; Q2 history; Q3 examples and sensitivity; Q4 matrix, class counts, error cases and all seven PNGs.
+All required question outputs generated from the cached test run.
+PS CI_project> .\.venv\Scripts\python.exe -m src.data_setup
+Dataset source: verified local cache; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+PS CI_project> .\.venv\Scripts\python.exe -m src.data_setup --verify-only
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+PS CI_project> .\.venv\Scripts\python.exe -m src.fit 32
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Seed 42; 4,200 training / 900 validation / 900 calibration; all trousers; no overlap.
+Training latent size 32: 50 epochs, Adam, lr=0.001, batch=64, device=cpu
+Epoch 1/50 | Train Loss: 0.091525 | Validation Loss: 0.037746
+Epoch 2/50 | Train Loss: 0.032866 | Validation Loss: 0.029602
+Epoch 3/50 | Train Loss: 0.024007 | Validation Loss: 0.019902
+Epoch 4/50 | Train Loss: 0.015257 | Validation Loss: 0.013125
+Epoch 5/50 | Train Loss: 0.011389 | Validation Loss: 0.010660
+Epoch 6/50 | Train Loss: 0.009429 | Validation Loss: 0.009132
+Epoch 7/50 | Train Loss: 0.008315 | Validation Loss: 0.008288
+Epoch 8/50 | Train Loss: 0.007628 | Validation Loss: 0.007796
+Epoch 9/50 | Train Loss: 0.007025 | Validation Loss: 0.007130
+Epoch 10/50 | Train Loss: 0.006613 | Validation Loss: 0.006809
+Epoch 11/50 | Train Loss: 0.006282 | Validation Loss: 0.006513
+Epoch 12/50 | Train Loss: 0.005974 | Validation Loss: 0.006198
+Epoch 13/50 | Train Loss: 0.005737 | Validation Loss: 0.005990
+Epoch 14/50 | Train Loss: 0.005514 | Validation Loss: 0.005760
+Epoch 15/50 | Train Loss: 0.005314 | Validation Loss: 0.005584
+Epoch 16/50 | Train Loss: 0.005133 | Validation Loss: 0.005398
+Epoch 17/50 | Train Loss: 0.004956 | Validation Loss: 0.005337
+Epoch 18/50 | Train Loss: 0.004807 | Validation Loss: 0.005141
+Epoch 19/50 | Train Loss: 0.004696 | Validation Loss: 0.004986
+Epoch 20/50 | Train Loss: 0.004559 | Validation Loss: 0.004890
+Epoch 21/50 | Train Loss: 0.004477 | Validation Loss: 0.004776
+Epoch 22/50 | Train Loss: 0.004350 | Validation Loss: 0.004663
+Epoch 23/50 | Train Loss: 0.004255 | Validation Loss: 0.004592
+Epoch 24/50 | Train Loss: 0.004146 | Validation Loss: 0.004479
+Epoch 25/50 | Train Loss: 0.004060 | Validation Loss: 0.004370
+Epoch 26/50 | Train Loss: 0.003977 | Validation Loss: 0.004276
+Epoch 27/50 | Train Loss: 0.003898 | Validation Loss: 0.004267
+Epoch 28/50 | Train Loss: 0.003812 | Validation Loss: 0.004160
+Epoch 29/50 | Train Loss: 0.003746 | Validation Loss: 0.004130
+Epoch 30/50 | Train Loss: 0.003688 | Validation Loss: 0.004042
+Epoch 31/50 | Train Loss: 0.003624 | Validation Loss: 0.004061
+Epoch 32/50 | Train Loss: 0.003601 | Validation Loss: 0.003978
+Epoch 33/50 | Train Loss: 0.003512 | Validation Loss: 0.003925
+Epoch 34/50 | Train Loss: 0.003473 | Validation Loss: 0.003881
+Epoch 35/50 | Train Loss: 0.003438 | Validation Loss: 0.003867
+Epoch 36/50 | Train Loss: 0.003398 | Validation Loss: 0.003773
+Epoch 37/50 | Train Loss: 0.003323 | Validation Loss: 0.003704
+Epoch 38/50 | Train Loss: 0.003279 | Validation Loss: 0.003716
+Epoch 39/50 | Train Loss: 0.003285 | Validation Loss: 0.003646
+Epoch 40/50 | Train Loss: 0.003210 | Validation Loss: 0.003617
+Epoch 41/50 | Train Loss: 0.003182 | Validation Loss: 0.003617
+Epoch 42/50 | Train Loss: 0.003153 | Validation Loss: 0.003575
+Epoch 43/50 | Train Loss: 0.003107 | Validation Loss: 0.003535
+Epoch 44/50 | Train Loss: 0.003081 | Validation Loss: 0.003527
+Epoch 45/50 | Train Loss: 0.003044 | Validation Loss: 0.003494
+Epoch 46/50 | Train Loss: 0.003015 | Validation Loss: 0.003446
+Epoch 47/50 | Train Loss: 0.002997 | Validation Loss: 0.003409
+Epoch 48/50 | Train Loss: 0.002964 | Validation Loss: 0.003406
+Epoch 49/50 | Train Loss: 0.002959 | Validation Loss: 0.003385
+Epoch 50/50 | Train Loss: 0.002920 | Validation Loss: 0.003364
+Best Epoch: 50
+Best Validation Loss: 0.003364
+PS CI_project> .\.venv\Scripts\python.exe -m src.fit 8
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Seed 42; 4,200 training / 900 validation / 900 calibration; all trousers; no overlap.
+Training latent size 8: 50 epochs, Adam, lr=0.001, batch=64, device=cpu
+Epoch 1/50 | Train Loss: 0.096707 | Validation Loss: 0.040873
+Epoch 2/50 | Train Loss: 0.034350 | Validation Loss: 0.029937
+Epoch 3/50 | Train Loss: 0.024497 | Validation Loss: 0.020948
+Epoch 4/50 | Train Loss: 0.017994 | Validation Loss: 0.016156
+Epoch 5/50 | Train Loss: 0.014600 | Validation Loss: 0.013856
+Epoch 6/50 | Train Loss: 0.012936 | Validation Loss: 0.012710
+Epoch 7/50 | Train Loss: 0.011905 | Validation Loss: 0.011822
+Epoch 8/50 | Train Loss: 0.011048 | Validation Loss: 0.010973
+Epoch 9/50 | Train Loss: 0.010127 | Validation Loss: 0.010076
+Epoch 10/50 | Train Loss: 0.009368 | Validation Loss: 0.009406
+Epoch 11/50 | Train Loss: 0.008902 | Validation Loss: 0.009079
+Epoch 12/50 | Train Loss: 0.008518 | Validation Loss: 0.008733
+Epoch 13/50 | Train Loss: 0.008278 | Validation Loss: 0.008499
+Epoch 14/50 | Train Loss: 0.008004 | Validation Loss: 0.008313
+Epoch 15/50 | Train Loss: 0.007783 | Validation Loss: 0.008175
+Epoch 16/50 | Train Loss: 0.007626 | Validation Loss: 0.007964
+Epoch 17/50 | Train Loss: 0.007478 | Validation Loss: 0.007825
+Epoch 18/50 | Train Loss: 0.007363 | Validation Loss: 0.007757
+Epoch 19/50 | Train Loss: 0.007228 | Validation Loss: 0.007598
+Epoch 20/50 | Train Loss: 0.007128 | Validation Loss: 0.007497
+Epoch 21/50 | Train Loss: 0.007030 | Validation Loss: 0.007405
+Epoch 22/50 | Train Loss: 0.006939 | Validation Loss: 0.007482
+Epoch 23/50 | Train Loss: 0.006905 | Validation Loss: 0.007342
+Epoch 24/50 | Train Loss: 0.006780 | Validation Loss: 0.007242
+Epoch 25/50 | Train Loss: 0.006726 | Validation Loss: 0.007148
+Epoch 26/50 | Train Loss: 0.006663 | Validation Loss: 0.007115
+Epoch 27/50 | Train Loss: 0.006610 | Validation Loss: 0.007085
+Epoch 28/50 | Train Loss: 0.006553 | Validation Loss: 0.006981
+Epoch 29/50 | Train Loss: 0.006474 | Validation Loss: 0.006952
+Epoch 30/50 | Train Loss: 0.006430 | Validation Loss: 0.006929
+Epoch 31/50 | Train Loss: 0.006411 | Validation Loss: 0.006827
+Epoch 32/50 | Train Loss: 0.006361 | Validation Loss: 0.006817
+Epoch 33/50 | Train Loss: 0.006291 | Validation Loss: 0.006814
+Epoch 34/50 | Train Loss: 0.006261 | Validation Loss: 0.006717
+Epoch 35/50 | Train Loss: 0.006210 | Validation Loss: 0.006728
+Epoch 36/50 | Train Loss: 0.006198 | Validation Loss: 0.006661
+Epoch 37/50 | Train Loss: 0.006132 | Validation Loss: 0.006661
+Epoch 38/50 | Train Loss: 0.006100 | Validation Loss: 0.006612
+Epoch 39/50 | Train Loss: 0.006050 | Validation Loss: 0.006540
+Epoch 40/50 | Train Loss: 0.006025 | Validation Loss: 0.006489
+Epoch 41/50 | Train Loss: 0.005987 | Validation Loss: 0.006479
+Epoch 42/50 | Train Loss: 0.005962 | Validation Loss: 0.006432
+Epoch 43/50 | Train Loss: 0.005963 | Validation Loss: 0.006519
+Epoch 44/50 | Train Loss: 0.005895 | Validation Loss: 0.006410
+Epoch 45/50 | Train Loss: 0.005871 | Validation Loss: 0.006382
+Epoch 46/50 | Train Loss: 0.005832 | Validation Loss: 0.006362
+Epoch 47/50 | Train Loss: 0.005804 | Validation Loss: 0.006364
+Epoch 48/50 | Train Loss: 0.005792 | Validation Loss: 0.006321
+Epoch 49/50 | Train Loss: 0.005748 | Validation Loss: 0.006253
+Epoch 50/50 | Train Loss: 0.005727 | Validation Loss: 0.006279
+Best Epoch: 49
+Best Validation Loss: 0.006253
+PS CI_project> .\.venv\Scripts\python.exe -m src.evaluation
+Checkpoint 32: verified best epoch 50
+Checkpoint 8: verified best epoch 49
+Frozen threshold: 0.00868385485373437 calibration flags: 45
+PS CI_project> .\.venv\Scripts\python.exe -m src.test
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "CI_project\src\test.py", line 21, in <module>
+    if __name__=='__main__': run_test()
+                             ~~~~~~~~^^
+  File "CI_project\src\test.py", line 10, in run_test
+    raise RuntimeError('Test results already exist. Use the cached results or start a fresh run with --train.')
+RuntimeError: Test results already exist. Use the cached results or start a fresh run with --train.
+PS CI_project> .\.venv\Scripts\python.exe -m src.question1
+Input shape: (1, 1, 28, 28)
+encoder Conv2d(1, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1)) -> (1, 16, 14, 14)
+encoder ReLU() -> (1, 16, 14, 14)
+encoder Conv2d(16, 32, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1)) -> (1, 32, 7, 7)
+encoder ReLU() -> (1, 32, 7, 7)
+bottleneck Flatten(start_dim=1, end_dim=-1) -> (1, 1568)
+bottleneck Linear(in_features=1568, out_features=32, bias=True) -> (1, 32)
+decoder Linear(in_features=32, out_features=1568, bias=True) -> (1, 1568)
+decoder ReLU() -> (1, 1568)
+decoder Unflatten(dim=1, unflattened_size=(32, 7, 7)) -> (1, 32, 7, 7)
+decoder ConvTranspose2d(32, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1)) -> (1, 16, 14, 14)
+decoder ReLU() -> (1, 16, 14, 14)
+decoder ConvTranspose2d(16, 1, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1)) -> (1, 1, 28, 28)
+decoder Sigmoid() -> (1, 1, 28, 28)
+Total parameters: 111521
+Model 1 (Bottleneck = 32)
+Trouser MSE: 0.001199
+Bag MSE: 0.055324
+Error difference: 0.054124
+
+Model 2 (Bottleneck = 8)
+Trouser MSE: 0.002851
+Bag MSE: 0.088393
+Error difference: 0.085542
+
+Model 2 has a greater error difference.
+
+Comparison figure saved successfully.
+PS CI_project> .\.venv\Scripts\python.exe -m src.architecture
+Input shape: (1, 1, 28, 28)
+encoder Conv2d(1, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1)) -> (1, 16, 14, 14)
+encoder ReLU() -> (1, 16, 14, 14)
+encoder Conv2d(16, 32, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1)) -> (1, 32, 7, 7)
+encoder ReLU() -> (1, 32, 7, 7)
+bottleneck Flatten(start_dim=1, end_dim=-1) -> (1, 1568)
+bottleneck Linear(in_features=1568, out_features=32, bias=True) -> (1, 32)
+decoder Linear(in_features=32, out_features=1568, bias=True) -> (1, 1568)
+decoder ReLU() -> (1, 1568)
+decoder Unflatten(dim=1, unflattened_size=(32, 7, 7)) -> (1, 32, 7, 7)
+decoder ConvTranspose2d(32, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1)) -> (1, 16, 14, 14)
+decoder ReLU() -> (1, 16, 14, 14)
+decoder ConvTranspose2d(16, 1, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1)) -> (1, 1, 28, 28)
+decoder Sigmoid() -> (1, 1, 28, 28)
+Total parameters: 111521
+PS CI_project> .\.venv\Scripts\python.exe -m src.question2
+{
+  "best_epoch": 50,
+  "best_validation_mse": 0.0033639388158917425,
+  "last_epochs": [
+    {
+      "epoch": 41,
+      "train": 0.003182305715800751,
+      "validation": 0.003616939207745923
+    },
+    {
+      "epoch": 42,
+      "train": 0.003152830669479001,
+      "validation": 0.003574768259293503
+    },
+    {
+      "epoch": 43,
+      "train": 0.0031074976322374172,
+      "validation": 0.003534821970388293
+    },
+    {
+      "epoch": 44,
+      "train": 0.003081174951401495,
+      "validation": 0.0035271573677245114
+    },
+    {
+      "epoch": 45,
+      "train": 0.003043950872407073,
+      "validation": 0.0034936965308669543
+    },
+    {
+      "epoch": 46,
+      "train": 0.003015457107020276,
+      "validation": 0.0034460403987516958
+    },
+    {
+      "epoch": 47,
+      "train": 0.0029973552145418666,
+      "validation": 0.0034094565423826374
+    },
+    {
+      "epoch": 48,
+      "train": 0.0029641698881806362,
+      "validation": 0.003405531475113498
+    },
+    {
+      "epoch": 49,
+      "train": 0.0029594503582588264,
+      "validation": 0.0033849275370852814
+    },
+    {
+      "epoch": 50,
+      "train": 0.002920281027576753,
+      "validation": 0.0033639388158917425
+    }
+  ],
+  "train_change_41_50_pct": -8.233800006171489,
+  "validation_change_41_50_pct": -6.994875427056191,
+  "final_vs_best_validation_pct": 0.0
+}
+PS CI_project> .\.venv\Scripts\python.exe -m src.question3
+Threshold: 0.00868385485373437
+Max trouser: 0.08210808783769608 / min bag: 0.008157697506248951
+Perfect separation possible: False
+Factor | cutoff | false flags (trousers) | false accepts (bags)
+0.8 | 0.0069470839 | 84 | 0
+1.0 | 0.0086838549 | 70 | 2
+1.2 | 0.0104206258 | 62 | 3
+PS CI_project> .\.venv\Scripts\python.exe -m src.question4
+[[ 930   70]
+ [ 301 8699]]
+Highest false acceptance: Dress 21.9% vs Bag 0.2%
+Threshold 0.0086838549
+False positives 70, false negatives 301
+False positive: Trouser #4392, MSE 0.082108088
+False negative: Dress #698, MSE 0.003123334
+PS CI_project> .\.venv\Scripts\python.exe -m src.diagnostics
+{
+  "TN": 930,
+  "FP": 70,
+  "FN": 301,
+  "TP": 8699,
+  "accuracy": 0.9629,
+  "precision": 0.9920173337894856,
+  "recall": 0.9665555555555555,
+  "specificity": 0.93,
+  "f1": 0.9791209409646012,
+  "balanced_accuracy": 0.9482777777777778,
+  "roc_auc": 0.9884767777777779,
+  "average_precision": 0.9984078692789611,
+  "threshold": 0.00868385485373437
+}
+PS CI_project> .\.venv\Scripts\python.exe -m tests.verify_preserved_run
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "CI_project\tests\verify_preserved_run.py", line 10, in <module>
+    raise ValueError(f'Reference run differs: {name}. A fresh run or recompression may differ.')
+ValueError: Reference run differs: outputs/Q1_Architecture/architecture.txt. A fresh run or recompression may differ.
+PS CI_project> .\.venv\Scripts\python.exe -m tests.validate
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+32 best epoch 50 validation MSE 0.0033639388
+8 best epoch 49 validation MSE 0.00625277
+PASS: split, checkpoints, threshold, cached test images, MSEs and all 10,000 decisions verified; no repeat test inference.
+PS CI_project> .\.venv\Scripts\python.exe -m tests.verify_outputs
+PASS: Q1 shapes and comparison MSEs; Q2 history; Q3 examples and sensitivity; Q4 matrix, class counts, error cases and all seven PNGs.
+PS CI_project> .\.venv\Scripts\python.exe -m unittest -v tests.test_data_setup
+test_hash_mismatch_refuses_partial_replacement (tests.test_data_setup.DataSetupTests.test_hash_mismatch_refuses_partial_replacement) ... Missing/corrupt canonical gzip files: train-images-idx3-ubyte, train-labels-idx1-ubyte
+Requesting pinned KaggleHub dataset: zalando-research/fashionmnist/versions/4
+ok
+test_missing_and_corrupt_recover_without_rewriting_valid (tests.test_data_setup.DataSetupTests.test_missing_and_corrupt_recover_without_rewriting_valid) ... Missing/corrupt canonical gzip files: train-images-idx3-ubyte, train-labels-idx1-ubyte
+Requesting pinned KaggleHub dataset: zalando-research/fashionmnist/versions/4
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: KaggleHub recovery; verified and restored: 2
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: verified local cache; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+ok
+test_valid_local_never_downloads (tests.test_data_setup.DataSetupTests.test_valid_local_never_downloads) ... Dataset source: verified local cache; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+ok
+test_valid_local_raw_never_downloads (tests.test_data_setup.DataSetupTests.test_valid_local_raw_never_downloads) ... Missing/corrupt canonical gzip files: train-labels-idx1-ubyte
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: verified local raw IDX; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 9.218s
+
+OK
+PS CI_project> .\.venv\Scripts\python.exe -m tests.verify_preserved_run
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "CI_project\tests\verify_preserved_run.py", line 10, in <module>
+    raise ValueError(f'Reference run differs: {name}. A fresh run or recompression may differ.')
+ValueError: Reference run differs: outputs/Q1_Architecture/architecture.txt. A fresh run or recompression may differ.
+PS CI_project> .\.venv\Scripts\python.exe -m tests.validate
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+32 best epoch 50 validation MSE 0.0033639388
+8 best epoch 49 validation MSE 0.00625277
+PASS: split, checkpoints, threshold, cached test images, MSEs and all 10,000 decisions verified; no repeat test inference.
+PS CI_project> .\.venv\Scripts\python.exe -m tests.verify_outputs
+PASS: Q1 shapes and comparison MSEs; Q2 history; Q3 examples and sensitivity; Q4 matrix, class counts, error cases and all seven PNGs.
+PS CI_project> .\.venv\Scripts\python.exe -m unittest -v tests.test_data_setup
+test_hash_mismatch_refuses_partial_replacement (tests.test_data_setup.DataSetupTests.test_hash_mismatch_refuses_partial_replacement) ... Missing/corrupt canonical gzip files: train-images-idx3-ubyte, train-labels-idx1-ubyte
+Requesting pinned KaggleHub dataset: zalando-research/fashionmnist/versions/4
+ok
+test_missing_and_corrupt_recover_without_rewriting_valid (tests.test_data_setup.DataSetupTests.test_missing_and_corrupt_recover_without_rewriting_valid) ... Missing/corrupt canonical gzip files: train-images-idx3-ubyte, train-labels-idx1-ubyte
+Requesting pinned KaggleHub dataset: zalando-research/fashionmnist/versions/4
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: KaggleHub recovery; verified and restored: 2
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: verified local cache; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+ok
+test_valid_local_never_downloads (tests.test_data_setup.DataSetupTests.test_valid_local_never_downloads) ... Dataset source: verified local cache; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+ok
+test_valid_local_raw_never_downloads (tests.test_data_setup.DataSetupTests.test_valid_local_raw_never_downloads) ... Missing/corrupt canonical gzip files: train-labels-idx1-ubyte
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: verified local raw IDX; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.477s
+
+OK

@@ -1,0 +1,9 @@
+{
+  "model": "model32.pth",
+  "model_sha256": "f0766cec28253c27cec54d6b0e3d8c1e21d3628f7849e200adc703805be8425b",
+  "calibration_count": 900,
+  "percentile": 95,
+  "threshold": 0.00868385485373437,
+  "decision_rule": "MSE > threshold",
+  "calibration_flags": 45
+}

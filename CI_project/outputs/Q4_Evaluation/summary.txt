@@ -1,0 +1,7 @@
+[[ 930   70]
+ [ 301 8699]]
+Highest false acceptance: Dress 21.9% vs Bag 0.2%
+Threshold 0.0086838549
+False positives 70, false negatives 301
+False positive: Trouser #4392, MSE 0.082108088
+False negative: Dress #698, MSE 0.003123334

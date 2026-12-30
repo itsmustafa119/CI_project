@@ -1,0 +1,3 @@
+test_index,type,class,mse,threshold
+4392,False positive,Trouser,0.08210808783769608,0.00868385485373437
+698,False negative,Dress,0.003123334376141429,0.00868385485373437

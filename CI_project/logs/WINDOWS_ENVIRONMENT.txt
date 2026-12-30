@@ -1,0 +1,7 @@
+Submitted experiment: Windows, VS Code/PowerShell (student-provided transcript).
+PyTorch version: 2.16.0+cpu (both run metadata files).
+Device: CPU. 50 epochs per model, seed 42, Adam, batch 64, learning rate 0.001.
+Other Windows dependency versions and exact Windows Python version were not captured.
+The Windows output archive contains both actual model checkpoints and all outputs.
+The older Linux environment and reproduction logs are archived under logs/reference_linux/.
+The supplied Windows console transcript is included with local user-directory paths anonymized.

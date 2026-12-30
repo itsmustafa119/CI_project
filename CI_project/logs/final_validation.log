@@ -1,0 +1,41 @@
+FINAL WINDOWS SUBMISSION — independent Linux CPU verification, no new training or full-test inference
+Command: md5sum -c data/checksums.md5
+data/t10k-images-idx3-ubyte.gz: OK
+data/t10k-labels-idx1-ubyte.gz: OK
+data/train-images-idx3-ubyte.gz: OK
+data/train-labels-idx1-ubyte.gz: OK
+Command: python -m src.data_setup --verify-only
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Command: python -m tests.validate
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+32 best epoch 50 validation MSE 0.0033639385
+8 best epoch 49 validation MSE 0.00625277
+PASS: split, checkpoints, threshold, cached test images, MSEs and all 10,000 decisions verified; no repeat test inference.
+Command: python -m tests.verify_outputs
+PASS: Q1 shapes and comparison MSEs; Q2 history; Q3 examples and sensitivity; Q4 matrix, class counts, error cases and all seven PNGs.
+Command: python -m unittest -v tests.test_data_setup
+test_hash_mismatch_refuses_partial_replacement (tests.test_data_setup.DataSetupTests.test_hash_mismatch_refuses_partial_replacement) ... ok
+test_missing_and_corrupt_recover_without_rewriting_valid (tests.test_data_setup.DataSetupTests.test_missing_and_corrupt_recover_without_rewriting_valid) ... ok
+test_valid_local_never_downloads (tests.test_data_setup.DataSetupTests.test_valid_local_never_downloads) ... ok
+test_valid_local_raw_never_downloads (tests.test_data_setup.DataSetupTests.test_valid_local_raw_never_downloads) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.471s
+
+OK
+Missing/corrupt canonical gzip files: train-images-idx3-ubyte, train-labels-idx1-ubyte
+Requesting pinned KaggleHub dataset: zalando-research/fashionmnist/versions/4
+Missing/corrupt canonical gzip files: train-images-idx3-ubyte, train-labels-idx1-ubyte
+Requesting pinned KaggleHub dataset: zalando-research/fashionmnist/versions/4
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: KaggleHub recovery; verified and restored: 2
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: verified local cache; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: verified local cache; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Missing/corrupt canonical gzip files: train-labels-idx1-ubyte
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: verified local raw IDX; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+All requested validation commands exited successfully.

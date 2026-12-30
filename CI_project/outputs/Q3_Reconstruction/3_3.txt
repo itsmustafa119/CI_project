@@ -1,0 +1,7 @@
+Threshold: 0.00868385485373437
+Max trouser: 0.08210808783769608 / min bag: 0.008157697506248951
+Perfect separation possible: False
+Factor | cutoff | false flags (trousers) | false accepts (bags)
+0.8 | 0.0069470839 | 84 | 0
+1.0 | 0.0086838549 | 70 | 2
+1.2 | 0.0104206258 | 62 | 3
