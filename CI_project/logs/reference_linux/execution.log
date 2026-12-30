@@ -1,0 +1,121 @@
+Verified all four Fashion-MNIST IDX gzip file checksums.
+32 best epoch 50 validation MSE 0.0033786164
+8 best epoch 49 validation MSE 0.006305378
+PASS: split, checkpoints, threshold, cached test images, MSEs and all 10,000 decisions verified; no repeat test inference.
+Input shape: (1, 1, 28, 28)
+encoder Conv2d(1, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1)) -> (1, 16, 14, 14)
+encoder ReLU() -> (1, 16, 14, 14)
+encoder Conv2d(16, 32, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1)) -> (1, 32, 7, 7)
+encoder ReLU() -> (1, 32, 7, 7)
+bottleneck Flatten(start_dim=1, end_dim=-1) -> (1, 1568)
+bottleneck Linear(in_features=1568, out_features=32, bias=True) -> (1, 32)
+decoder Linear(in_features=32, out_features=1568, bias=True) -> (1, 1568)
+decoder ReLU() -> (1, 1568)
+decoder Unflatten(dim=1, unflattened_size=(32, 7, 7)) -> (1, 32, 7, 7)
+decoder ConvTranspose2d(32, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1)) -> (1, 16, 14, 14)
+decoder ReLU() -> (1, 16, 14, 14)
+decoder ConvTranspose2d(16, 1, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1)) -> (1, 1, 28, 28)
+decoder Sigmoid() -> (1, 1, 28, 28)
+Total parameters: 111521
+{
+  "best_epoch": 50,
+  "best_validation_mse": 0.0033786163303173252,
+  "last_epochs": [
+    {
+      "epoch": 41,
+      "train": 0.0032186334083477656,
+      "validation": 0.0036324905924912955
+    },
+    {
+      "epoch": 42,
+      "train": 0.003164890771731734,
+      "validation": 0.0035746741750174098
+    },
+    {
+      "epoch": 43,
+      "train": 0.0031317247224173375,
+      "validation": 0.003568304099349512
+    },
+    {
+      "epoch": 44,
+      "train": 0.0030971550701984337,
+      "validation": 0.0035276327944464155
+    },
+    {
+      "epoch": 45,
+      "train": 0.0030648402958398774,
+      "validation": 0.0035361736205716927
+    },
+    {
+      "epoch": 46,
+      "train": 0.0030442633005302575,
+      "validation": 0.0034646775066438647
+    },
+    {
+      "epoch": 47,
+      "train": 0.0030075024706976753,
+      "validation": 0.0034202289332946143
+    },
+    {
+      "epoch": 48,
+      "train": 0.002984513126845871,
+      "validation": 0.003431179780099127
+    },
+    {
+      "epoch": 49,
+      "train": 0.0029760600001152073,
+      "validation": 0.0034059945111059482
+    },
+    {
+      "epoch": 50,
+      "train": 0.002942816586278024,
+      "validation": 0.0033786163303173252
+    }
+  ],
+  "train_change_41_50_pct": -8.569376722257038,
+  "validation_change_41_50_pct": -6.988986088463733,
+  "final_vs_best_validation_pct": 0.0
+}
+Model 1 (Bottleneck = 32)
+Trouser MSE: 0.001131
+Bag MSE: 0.055480
+Error difference: 0.054349
+
+Model 2 (Bottleneck = 8)
+Trouser MSE: 0.002674
+Bag MSE: 0.088274
+Error difference: 0.085600
+
+Model 2 has a greater error difference.
+
+Comparison figure saved successfully.
+Threshold: 0.008408664446324097
+Max trouser: 0.0793297216296196 / min bag: 0.007778612896800041
+Perfect separation possible: False
+Factor | cutoff | false flags (trousers) | false accepts (bags)
+0.8 | 0.0067269316 | 90 | 0
+1.0 | 0.0084086644 | 71 | 1
+1.2 | 0.0100903973 | 64 | 3
+[[ 929   71]
+ [ 292 8708]]
+Highest false acceptance: Dress 21.0% vs Bag 0.1%
+Threshold 0.0084086644
+False positives 71, false negatives 292
+False positive: Trouser #4392, MSE 0.079329722
+False negative: Dress #366, MSE 0.003203767
+{
+  "TN": 929,
+  "FP": 71,
+  "FN": 292,
+  "TP": 8708,
+  "accuracy": 0.9637,
+  "precision": 0.9919125185100809,
+  "recall": 0.9675555555555555,
+  "specificity": 0.929,
+  "f1": 0.9795826536925586,
+  "balanced_accuracy": 0.9482777777777778,
+  "roc_auc": 0.988232,
+  "average_precision": 0.9983875638530331,
+  "threshold": 0.008408664446324097
+}
+All required question outputs generated from the cached test run.

@@ -1,0 +1,14 @@
+block,layer,output_shape,activation,filters,kernel,stride,padding,output_padding,parameters
+encoder,Conv2d,"(1, 16, 14, 14)",None,16,"(3, 3)","(2, 2)","(1, 1)","(0, 0)",160
+encoder,ReLU,"(1, 16, 14, 14)",ReLU,-,-,-,-,-,0
+encoder,Conv2d,"(1, 32, 7, 7)",None,32,"(3, 3)","(2, 2)","(1, 1)","(0, 0)",4640
+encoder,ReLU,"(1, 32, 7, 7)",ReLU,-,-,-,-,-,0
+bottleneck,Flatten,"(1, 1568)",None,-,-,-,-,-,0
+bottleneck,Linear,"(1, 32)",None,-,-,-,-,-,50208
+decoder,Linear,"(1, 1568)",None,-,-,-,-,-,51744
+decoder,ReLU,"(1, 1568)",ReLU,-,-,-,-,-,0
+decoder,Unflatten,"(1, 32, 7, 7)",None,-,-,-,-,-,0
+decoder,ConvTranspose2d,"(1, 16, 14, 14)",None,16,"(3, 3)","(2, 2)","(1, 1)","(1, 1)",4624
+decoder,ReLU,"(1, 16, 14, 14)",ReLU,-,-,-,-,-,0
+decoder,ConvTranspose2d,"(1, 1, 28, 28)",None,1,"(3, 3)","(2, 2)","(1, 1)","(1, 1)",145
+decoder,Sigmoid,"(1, 1, 28, 28)",Sigmoid,-,-,-,-,-,0

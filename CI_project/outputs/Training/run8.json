@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "epochs": 50,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "optimizer": "Adam",
+  "loss": "MSE",
+  "latent_size": 8,
+  "device": "cpu",
+  "torch_version": "2.16.0+cpu",
+  "parameters": 36233,
+  "best_epoch": 49,
+  "best_validation_mse": 0.006252769985132747,
+  "training_seconds": 42.3
+}

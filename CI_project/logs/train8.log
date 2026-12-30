@@ -1,0 +1,55 @@
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Seed 42; 4,200 training / 900 validation / 900 calibration; all trousers; no overlap.
+Training latent size 8: 50 epochs, Adam, lr=0.001, batch=64, device=cpu
+Epoch 1/50 | Train Loss: 0.096707 | Validation Loss: 0.040873
+Epoch 2/50 | Train Loss: 0.034350 | Validation Loss: 0.029937
+Epoch 3/50 | Train Loss: 0.024497 | Validation Loss: 0.020948
+Epoch 4/50 | Train Loss: 0.017994 | Validation Loss: 0.016156
+Epoch 5/50 | Train Loss: 0.014600 | Validation Loss: 0.013856
+Epoch 6/50 | Train Loss: 0.012936 | Validation Loss: 0.012710
+Epoch 7/50 | Train Loss: 0.011905 | Validation Loss: 0.011822
+Epoch 8/50 | Train Loss: 0.011048 | Validation Loss: 0.010973
+Epoch 9/50 | Train Loss: 0.010127 | Validation Loss: 0.010076
+Epoch 10/50 | Train Loss: 0.009368 | Validation Loss: 0.009406
+Epoch 11/50 | Train Loss: 0.008902 | Validation Loss: 0.009079
+Epoch 12/50 | Train Loss: 0.008518 | Validation Loss: 0.008733
+Epoch 13/50 | Train Loss: 0.008278 | Validation Loss: 0.008499
+Epoch 14/50 | Train Loss: 0.008004 | Validation Loss: 0.008313
+Epoch 15/50 | Train Loss: 0.007783 | Validation Loss: 0.008175
+Epoch 16/50 | Train Loss: 0.007626 | Validation Loss: 0.007964
+Epoch 17/50 | Train Loss: 0.007478 | Validation Loss: 0.007825
+Epoch 18/50 | Train Loss: 0.007363 | Validation Loss: 0.007757
+Epoch 19/50 | Train Loss: 0.007228 | Validation Loss: 0.007598
+Epoch 20/50 | Train Loss: 0.007128 | Validation Loss: 0.007497
+Epoch 21/50 | Train Loss: 0.007030 | Validation Loss: 0.007405
+Epoch 22/50 | Train Loss: 0.006939 | Validation Loss: 0.007482
+Epoch 23/50 | Train Loss: 0.006905 | Validation Loss: 0.007342
+Epoch 24/50 | Train Loss: 0.006780 | Validation Loss: 0.007242
+Epoch 25/50 | Train Loss: 0.006726 | Validation Loss: 0.007148
+Epoch 26/50 | Train Loss: 0.006663 | Validation Loss: 0.007115
+Epoch 27/50 | Train Loss: 0.006610 | Validation Loss: 0.007085
+Epoch 28/50 | Train Loss: 0.006553 | Validation Loss: 0.006981
+Epoch 29/50 | Train Loss: 0.006474 | Validation Loss: 0.006952
+Epoch 30/50 | Train Loss: 0.006430 | Validation Loss: 0.006929
+Epoch 31/50 | Train Loss: 0.006411 | Validation Loss: 0.006827
+Epoch 32/50 | Train Loss: 0.006361 | Validation Loss: 0.006817
+Epoch 33/50 | Train Loss: 0.006291 | Validation Loss: 0.006814
+Epoch 34/50 | Train Loss: 0.006261 | Validation Loss: 0.006717
+Epoch 35/50 | Train Loss: 0.006210 | Validation Loss: 0.006728
+Epoch 36/50 | Train Loss: 0.006198 | Validation Loss: 0.006661
+Epoch 37/50 | Train Loss: 0.006132 | Validation Loss: 0.006661
+Epoch 38/50 | Train Loss: 0.006100 | Validation Loss: 0.006612
+Epoch 39/50 | Train Loss: 0.006050 | Validation Loss: 0.006540
+Epoch 40/50 | Train Loss: 0.006025 | Validation Loss: 0.006489
+Epoch 41/50 | Train Loss: 0.005987 | Validation Loss: 0.006479
+Epoch 42/50 | Train Loss: 0.005962 | Validation Loss: 0.006432
+Epoch 43/50 | Train Loss: 0.005963 | Validation Loss: 0.006519
+Epoch 44/50 | Train Loss: 0.005895 | Validation Loss: 0.006410
+Epoch 45/50 | Train Loss: 0.005871 | Validation Loss: 0.006382
+Epoch 46/50 | Train Loss: 0.005832 | Validation Loss: 0.006362
+Epoch 47/50 | Train Loss: 0.005804 | Validation Loss: 0.006364
+Epoch 48/50 | Train Loss: 0.005792 | Validation Loss: 0.006321
+Epoch 49/50 | Train Loss: 0.005748 | Validation Loss: 0.006253
+Epoch 50/50 | Train Loss: 0.005727 | Validation Loss: 0.006279
+Best Epoch: 49
+Best Validation Loss: 0.006253

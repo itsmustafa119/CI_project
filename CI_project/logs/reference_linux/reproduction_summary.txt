@@ -1,0 +1,15 @@
+STRUCTURED REVISION: INDEPENDENT REPRODUCTION AUDIT
+Default run: launched from outside the project in a relocated directory whose name contains spaces. Exit 0; data fingerprint, numerical validation and Q1-Q4 checks all PASS.
+Fresh run: python main.py --train in a separate copy on CPU; exit 0; both models trained (50 epochs each); calibration and full test evaluation performed; Q1-Q4 outputs verified.
+Reference project was not overwritten during either independent run.
+Exact comparisons, fresh versus unchanged reference:
+  model32.pth and model8.pth: SHA-256 identical.
+  history32.npz and history8.npz: train and val arrays exactly equal.
+  threshold.npy: exactly equal, 0.008408664446324097.
+  testResults.npz: labels, originalImages, reconstructedImages, errors, threshold, decisions, actualDecisions: all exactly equal.
+  metrics.json: every parsed value exactly equal.
+Best validation epochs: 50 and 49, respectively.
+Matrix: TN=929, FP=71, FN=292, TP=8708.
+Accuracy=0.9637; precision=0.9919125185100809; recall=0.9675555555555555; F1=0.9795826536925586.
+Both reproduction runs used local fingerprint-verified data; no live Kaggle download occurred.
+Full transcripts: fresh_training_reproduction.log and relocated_execution.log.

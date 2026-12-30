@@ -1,0 +1,24 @@
+test_hash_mismatch_refuses_partial_replacement (tests.test_data_setup.DataSetupTests.test_hash_mismatch_refuses_partial_replacement) ... ok
+test_missing_and_corrupt_recover_without_rewriting_valid (tests.test_data_setup.DataSetupTests.test_missing_and_corrupt_recover_without_rewriting_valid) ... ok
+test_valid_local_never_downloads (tests.test_data_setup.DataSetupTests.test_valid_local_never_downloads) ... ok
+test_valid_local_raw_never_downloads (tests.test_data_setup.DataSetupTests.test_valid_local_raw_never_downloads) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 13.264s
+
+OK
+Missing/corrupt canonical gzip files: train-images-idx3-ubyte, train-labels-idx1-ubyte
+Requesting pinned KaggleHub dataset: zalando-research/fashionmnist/versions/4
+Missing/corrupt canonical gzip files: train-images-idx3-ubyte, train-labels-idx1-ubyte
+Requesting pinned KaggleHub dataset: zalando-research/fashionmnist/versions/4
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: KaggleHub recovery; verified and restored: 2
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: verified local cache; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: verified local cache; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Missing/corrupt canonical gzip files: train-labels-idx1-ubyte
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+Dataset source: verified local raw IDX; KaggleHub skipped (no download).
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.

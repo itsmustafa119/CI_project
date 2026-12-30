@@ -1,0 +1,4 @@
+PASS: all four Fashion-MNIST raw IDX SHA-256 fingerprints verified.
+32 best epoch 50 validation MSE 0.0033639388
+8 best epoch 49 validation MSE 0.00625277
+PASS: split, checkpoints, threshold, cached test images, MSEs and all 10,000 decisions verified; no repeat test inference.
