@@ -2,7 +2,7 @@
 
 **Computational Intelligence | Project 2**
 
-**Students:** 40231435 · 40131436
+
 
 This project investigates unsupervised image anomaly detection using a convolutional autoencoder trained on normal clothing (trousers) only. Two bottleneck sizes (32 and 8) are compared under the same training conditions. The primary model detects unfamiliar clothing using reconstruction mean squared error (MSE), with a decision threshold fixed before the test set is evaluated.
 
